@@ -4,7 +4,7 @@
 <h3>Full-Stack AI Developer · RAG &amp; AI Systems</h3>
 
 <!-- Animated Typing Header -->
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3000&pause=900&color=2E74B5&center=true&vCenter=true&width=640&lines=Shipping+production+systems+end+to+end;Bilingual+RAG+over+20K%2B+documents%2C+2-3s+answers;Scaling+platforms+to+50K%2B+active+users;Payments+at+99.9%25+uptime%2C+zero+critical+failures)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&duration=3000&pause=900&color=2E74B5&center=true&vCenter=true&width=640&lines=AI+products+people+can+actually+use;Ask+Ethiopian+law+a+question+in+Amharic;Answers+that+show+their+proof;From+empty+repo+to+50%2C000%2B+learners)](https://git.io/typing-svg)
 
 <p>
   <a href="https://hirealijaan.com"><img src="https://img.shields.io/badge/Portfolio-hirealijaan.com-2E74B5?style=for-the-badge&logo=googlechrome&logoColor=white"/></a>
@@ -24,18 +24,17 @@ const aliJaan = {
   role:        "Full-Stack AI Developer",
   location:    "Lahore, Pakistan 🇵🇰",
   experience:  "4 years",
-  focus:       ["Production RAG & LLM systems", "Scalable SaaS platforms", "API & system architecture"],
-  currentWork: "Platforms + AI assistants @ Bright Techno Tonic",
-  shipping:    ["Rumi AI (legal RAG)", "50K+ learner e-learning platform", "R2-backed course media"],
-  principle:   "Know where it breaks under real load before it does.",
+  focus:       ["AI assistants that show their proof", "Search across languages", "Products from first idea to live users"],
+  currentWork: "RuMi AI and learning platforms @ Bright Techno Tonic",
+  shipping:    ["RuMi AI (legal assistant)", "50,000+ learner platform", "Course media on Cloudflare R2"],
+  principle:   "If an answer matters, people should be able to check it.",
 };
 ```
 
-- 🧠 Building **Rumi AI**, a bilingual (Amharic / English) **RAG legal assistant** over **20,000+ documents** that answers in **2–3 seconds** and cites the exact law and article
-- 🎓 Scaled an **e-learning platform to 50,000+ active learners** with live classes, payments and progress tracking
-- ☁️ Built a **course-media pipeline on Cloudflare R2 + CDN** for fast, low-cost video and document delivery
-- 🛠 I own the whole path: **architecture → build → release → production scale**
-- 💬 Ask me about **RAG, vector search, Node.js, NestJS, Angular, Next.js, FastAPI or system design**
+- 🧠 I built **[RuMi AI](https://e-lawyerscity.com/ai-learning)**, a legal assistant for Ethiopian law. It answers from **3,400+ legal documents** in Amharic and English, and you can open any source to see the cited article highlighted in the original
+- 🎓 I took an **e-learning platform from an empty repo to 50,000+ learners**, with live classes, payments and progress tracking
+- 🛠 I work on every part of the job: the **data, the model, the API and the screen the user sees**
+- 💬 Ask me about **RAG, vector search, OCR for difficult scripts, Python, Node.js, Angular or Next.js**
 
 ---
 
@@ -87,7 +86,7 @@ const aliJaan = {
 
 ---
 
-### 🧠 Under the Hood — Rumi AI (bilingual legal RAG)
+### 🧠 Under the Hood: RuMi AI
 
 ```mermaid
 flowchart LR
@@ -96,17 +95,17 @@ flowchart LR
     S --> F["Rank fusion (RRF)<br/>top 40"]
     F --> K["LLM rerank<br/>keep best 5, prefer newer law"]
     K --> A["Answer + full article<br/>quoted verbatim"]
-    A --> V["Verify<br/>confidence score"]
+    A --> V["Verify<br/>flag unsupported articles"]
 ```
 
-- 📄 **Ingestion:** clean PDF text, Tesseract OCR for scanned and legacy-font Amharic, split bilingual gazettes into two languages
-- ✂️ **Chunking by article** ("Article 7", "አንቀጽ ፯"), each chunk carrying its whole article so answers quote it in full
-- 📊 **Eval benchmark** gates every release: accuracy, retrieval hit rate, per-stage latency and token cost
-- ♻️ Same stack powers the **e-TutorsCity** and **Exam City AI** assistants
+- 📄 **Reads what other software can't:** old scans, and Amharic fonts that computers see as gibberish, are recovered from the page image with OCR
+- ✂️ **Works article by article** ("Article 7", "አንቀጽ ፯"), so an answer quotes the whole article and not a random piece of it
+- 🔄 **Knows when a law has changed:** each law is followed to the ones that amended or repealed it
+- ♻️ **Reused** for the AI assistants in **e-TutorsCity** and **Exam City AI**
 
 ---
 
-### ⚙️ A Snippet I Reach For — Hybrid Retrieval with Rank Fusion (Qdrant)
+### ⚙️ A Snippet I Reach For: Rank Fusion in Qdrant
 
 ```python
 from qdrant_client import QdrantClient, models
@@ -135,27 +134,21 @@ def search(queries: list[str], limit: int = 40):
 
 | Project | What it is | Stack | Live |
 |--------|-------------|-------|------|
-| **Rumi AI** | Bilingual legal RAG assistant over 20K+ documents, answering in 2–3s and citing exact articles | FastAPI · Qdrant · OpenAI | Part of E-LawyerCity |
-| **E-TutorsCity** | Tutoring marketplace with time-zone-safe scheduling, AI matching and payment-backed bookings | MEAN Stack | [Live ↗](https://e-tutorscity.com/) |
-| **E-LawyerCity** | Ethiopia's first virtual legal office: lawyer discovery, video consults, case-scoped records | MEAN Stack | [Live ↗](https://e-lawyerscity.com/) |
-| **AgileBrains** | Recruitment & ATS platform split into independently scaling microservices | Microservices | [Live ↗](https://agilebrains.com/) |
+| **RuMi AI** | Legal assistant for Ethiopian law: ask in Amharic or English, get the exact article, highlighted in the original | FastAPI · Qdrant · OpenAI · Angular | [Live ↗](https://e-lawyerscity.com/ai-learning) |
+| **E-TutorsCity** | Online tutoring across time zones, where a slot is confirmed only after payment so nobody gets double-booked | MEAN Stack | [Live ↗](https://e-tutorscity.com/) |
+| **E-LawyersCity** | Ethiopia's first virtual legal office: case management and video consultations, with records private to each case and lawyer | MEAN Stack | [Live ↗](https://e-lawyerscity.com/) |
+| **AgileBrains** | Recruitment and applicant tracking, split into services that can be updated without touching the rest | Microservices | [Live ↗](https://agilebrains.com/) |
 
 ---
 
 ### 🏆 Selected Impact
 
-| | |
-|---|---|
-| 🧠 **RAG over 20,000+ documents** | thousands of pages, bilingual, answers in **2–3 seconds** |
-| 🏗 **10+ production systems** | owned end to end, from architecture to go-live |
-| 📈 **50,000+ active learners** | on an e-learning platform with live classes and progress tracking |
-| 💳 **4 payment gateways** | Stripe, PayPal, Chapa, TeleBirr: USD 10K+/month at **99.9% uptime**, zero critical failures |
-| ⚡ **40% lower API latency** | caching and query redesign |
-| 🗄 **60% faster data layer** | targeted MongoDB index strategy |
-| 🔐 **85% fewer unauthorized access attempts** | OAuth 2.0 / JWT overhaul |
-| 🔎 **50% faster data fetching** | REST + GraphQL APIs handling 3,000+ monthly orders |
-| 👥 **Led 10 developers** | shipping 5 products to production |
-| 🤖 **Computer vision tools** | BirdWatch (YOLOv5, 77%) and a pneumonia detector (CNN, 84%) |
+- 🧠 People can now ask about Ethiopian law in **Amharic** and see the exact page the answer came from
+- 📜 Rescued laws that computers read as gibberish because of old fonts and bad scans
+- 🔎 Made legal search more accurate by moving it from OpenAI's embeddings to an **open-source model**
+- 🎓 Took a learning platform from an empty repo to **50,000+ learners**
+- 💳 Made it possible to pay with **Telebirr or Chapa** as easily as with Stripe or PayPal
+- 👥 Led **10 developers** shipping 5 products to production
 
 ---
 
